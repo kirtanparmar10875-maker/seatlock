@@ -1,5 +1,19 @@
 version: '3.8'
 services:
+  api:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql://seatlock_user:seatlock_pass@postgres:5432/seatlock_db
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 5000
+      NODE_ENV: production
+    depends_on:
+      - postgres
+      - redis
+
   postgres:
     image: postgres:16
     restart: always
