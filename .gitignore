@@ -1,9 +1,16 @@
 # Dependencies
-node_modules
+node_modules/
 
-
-# Keep environment variables out of version control
+# Environment secrets
 .env
 
-# Prisma generated client (remove if using default output)
-/generated/prisma
+# Prisma output
+/generated/prisma/
+
+# IDE & AI tool configs
+.claude/
+.windsurf/
+.vscode/
+
+# Build / system artifacts
+structure.txt
