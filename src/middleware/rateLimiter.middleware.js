@@ -1,5 +1,5 @@
-const rateLimit = require("../../node_modules/express-rate-limit/dist/index.d.cts");
-
+// ✅ CORRECT
+const { rateLimit } = require('express-rate-limit');
 const bookingLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 5,
